@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expenses — Todo & Expense Tracker</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/expenses.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <button class="menu-toggle" aria-label="Toggle menu">
+    <i data-lucide="menu"></i>
+  </button>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Tracker</div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="todos.html" class="sidebar-link">
+          <i data-lucide="check-square"></i>
+          <span>Todos</span>
+        </a>
+        <a href="expenses.html" class="sidebar-link active">
+          <i data-lucide="wallet"></i>
+          <span>Expenses</span>
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <h1 class="page-title">Expenses</h1>
+        <p class="page-subtitle">Track your spending and manage budgets</p>
+      </header>
+
+      <section class="expense-summary grid grid-3" id="expense-summary">
+        <div class="stat-card" style="--glow-color: var(--color-accent-orange-glow)">
+          <div class="stat-card-label">This Month</div>
+          <div class="stat-card-value" id="summary-total">$0</div>
+        </div>
+        <div class="stat-card" style="--glow-color: var(--color-accent-blue-glow)">
+          <div class="stat-card-label">Daily Average</div>
+          <div class="stat-card-value" id="summary-daily">$0</div>
+        </div>
+        <div class="stat-card" style="--glow-color: var(--color-accent-green-glow)">
+          <div class="stat-card-label">Transactions</div>
+          <div class="stat-card-value" id="summary-count">0</div>
+        </div>
+      </section>
+
+      <div class="expenses-header">
+        <div class="filter-bar">
+          <select class="input" id="filter-category">
+            <option value="">All Categories</option>
+          </select>
+          <input type="date" class="input" id="filter-date-start" placeholder="Start date">
+          <input type="date" class="input" id="filter-date-end" placeholder="End date">
+          <input type="number" class="input" id="filter-amount-min" placeholder="Min amount" min="0" step="0.01">
+          <input type="number" class="input" id="filter-amount-max" placeholder="Max amount" min="0" step="0.01">
+        </div>
+        <button class="btn btn-primary" id="add-expense-btn">
+          <i data-lucide="plus"></i>
+          Add Expense
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table class="table" id="expenses-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th style="width: 100px">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="expenses-tbody">
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" id="expenses-empty" style="display: none">
+        <i data-lucide="wallet"></i>
+        <p class="empty-state-title">No expenses yet</p>
+        <p class="empty-state-text">Click "Add Expense" to track your first expense</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="expense-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Add Expense</h3>
+        <button class="modal-close" onclick="closeModal('expense-modal')">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="expense-form">
+        <input type="hidden" id="expense-id">
+        <div class="input-group">
+          <label class="input-label" for="expense-amount">Amount *</label>
+          <input type="number" class="input" id="expense-amount" required placeholder="0.00" min="0.01" step="0.01">
+          <span class="input-error" id="amount-error"></span>
+        </div>
+        <div class="input-group" style="margin-top: var(--spacing-md)">
+          <label class="input-label" for="expense-category">Category</label>
+          <select class="input" id="expense-category"></select>
+        </div>
+        <div class="input-group" style="margin-top: var(--spacing-md)">
+          <label class="input-label" for="expense-description">Description</label>
+          <input type="text" class="input" id="expense-description" placeholder="What was this expense for?">
+        </div>
+        <div class="input-group" style="margin-top: var(--spacing-md)">
+          <label class="input-label" for="expense-date">Date</label>
+          <input type="date" class="input" id="expense-date">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('expense-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/expenses.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

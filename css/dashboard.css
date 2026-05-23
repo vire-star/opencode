@@ -1,0 +1,58 @@
+.stats-grid {
+  margin-bottom: var(--spacing-xl);
+}
+
+.chart-container {
+  min-height: 300px;
+}
+
+.chart-container canvas {
+  max-height: 260px;
+}
+
+.activity-section {
+  margin-top: var(--spacing-xxxl);
+}
+
+.activity-feed {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.quick-add-form {
+  margin-top: var(--spacing-lg);
+}
+
+.quick-add-form .grid {
+  align-items: end;
+}
+
+@media (max-width: 1023px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-add-form .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 425px) {
+  .stat-card {
+    padding: var(--spacing-lg);
+  }
+
+  .stat-card-value {
+    font-size: var(--text-heading-md);
+  }
+}

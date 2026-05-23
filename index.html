@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Todo & Expense Tracker</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <button class="menu-toggle" aria-label="Toggle menu">
+    <i data-lucide="menu"></i>
+  </button>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Tracker</div>
+      <nav class="sidebar-nav">
+        <a href="index.html" class="sidebar-link active">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="todos.html" class="sidebar-link">
+          <i data-lucide="check-square"></i>
+          <span>Todos</span>
+        </a>
+        <a href="expenses.html" class="sidebar-link">
+          <i data-lucide="wallet"></i>
+          <span>Expenses</span>
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <i data-lucide="settings"></i>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="page-header">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Overview of your todos and expenses</p>
+      </header>
+
+      <section class="stats-grid grid grid-4" id="stats-grid">
+        <div class="stat-card" style="--glow-color: var(--color-accent-orange-glow)">
+          <div class="stat-card-label">Total Expenses</div>
+          <div class="stat-card-value" id="stat-total-expenses">$0</div>
+          <div class="stat-card-change" id="stat-expense-count">0 this month</div>
+        </div>
+        <div class="stat-card" style="--glow-color: var(--color-accent-blue-glow)">
+          <div class="stat-card-label">Pending Todos</div>
+          <div class="stat-card-value" id="stat-pending-todos">0</div>
+          <div class="stat-card-change" id="stat-todo-total">0 total</div>
+        </div>
+        <div class="stat-card" style="--glow-color: var(--color-accent-green-glow)">
+          <div class="stat-card-label">Budget Remaining</div>
+          <div class="stat-card-value" id="stat-budget">$0</div>
+          <div class="stat-card-change" id="stat-budget-status">No budget set</div>
+        </div>
+        <div class="stat-card" style="--glow-color: var(--color-accent-green-glow)">
+          <div class="stat-card-label">Completion Rate</div>
+          <div class="stat-card-value" id="stat-completion">0%</div>
+          <div class="stat-card-change" id="stat-completed-count">0 completed</div>
+        </div>
+      </section>
+
+      <section class="charts-grid grid grid-2" style="margin-top: var(--spacing-xxxl)">
+        <div class="chart-container">
+          <h3 class="chart-title">Monthly Spending</h3>
+          <canvas id="spending-chart"></canvas>
+        </div>
+        <div class="chart-container">
+          <h3 class="chart-title">Category Breakdown</h3>
+          <canvas id="category-chart"></canvas>
+        </div>
+      </section>
+
+      <section class="activity-section" style="margin-top: var(--spacing-xxxl)">
+        <div class="card-bordered">
+          <div class="card-header">
+            <h3 class="card-title">Recent Activity</h3>
+          </div>
+          <div class="activity-feed" id="activity-feed">
+            <div class="empty-state">
+              <i data-lucide="inbox"></i>
+              <p class="empty-state-title">No activity yet</p>
+              <p class="empty-state-text">Start adding todos or expenses to see activity here</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-add" style="margin-top: var(--spacing-xxxl)">
+        <div class="card-bordered">
+          <div class="card-header">
+            <h3 class="card-title">Quick Add</h3>
+          </div>
+          <form id="quick-add-form" class="quick-add-form">
+            <div class="grid grid-2">
+              <div class="input-group">
+                <label class="input-label">Type</label>
+                <select class="input" id="quick-type" required>
+                  <option value="todo">Todo</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Title / Amount</label>
+                <input type="text" class="input" id="quick-title" placeholder="Todo title or expense amount" required>
+              </div>
+            </div>
+            <div class="grid grid-2" style="margin-top: var(--spacing-md)">
+              <div class="input-group">
+                <label class="input-label">Category</label>
+                <select class="input" id="quick-category"></select>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Priority (for todos)</label>
+                <select class="input" id="quick-priority">
+                  <option value="LOW">Low</option>
+                  <option value="MEDIUM" selected>Medium</option>
+                  <option value="HIGH">High</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top: var(--spacing-lg); display: flex; justify-content: flex-end">
+              <button type="submit" class="btn btn-primary">
+                <i data-lucide="plus"></i>
+                Add
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
